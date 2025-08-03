@@ -20,7 +20,10 @@ small_font = ctk.CTkFont(family="Mynewhandwriting", size=30)
 large_font = ctk.CTkFont(family="Mynewhandwriting", size=60)
 
 # widgets
-frame1 = ctk.CTkFrame(window, fg_color="#acc2ab", border_color="black", border_width=5).grid(row=0, column=0, columnspan=3, sticky="nsew")
+frame1 = ctk.CTkFrame(
+        window, 
+        fg_color="#8baa89"
+        ).grid(row=0, column=0, columnspan=3, sticky="nsew")
 # bride waving
 bride_img = ctk.CTkImage(light_image=Image.open("assets/bride_waving.png"), size=(200,200))
 bride_img_label = ctk.CTkLabel(frame1, image=bride_img, text="")
@@ -37,13 +40,23 @@ welcom_msg = ctk.CTkLabel(inner_board, text="hello", font=small_font)
 welcom_msg.place(x=10, y=10)
 
 # hearts image (row 1)
-frame2 = ctk.CTkFrame(window, width=600, height=100, fg_color="#acc2ab", border_color="black", border_width=5).grid(row=1, column=0, columnspan=3, sticky="nsew")
+frame2 = ctk.CTkFrame(
+        window, 
+        width=600, 
+        height=100, 
+        fg_color="#8baa89" 
+        ).grid(row=1, column=0, columnspan=3, sticky="nsew")
+
 for col in range(3):
     heart_img = ctk.CTkImage(light_image=Image.open("assets/heart_doodles.png"), size=(64,64))
     ctk.CTkLabel(frame2, image=heart_img, text="").grid(row=1, column=col, padx=0, pady=0)
 
 # question (row 2)
-frame3 = ctk.CTkFrame(window, fg_color="#acc2ab", border_color="black", border_width=5).grid(row=2, column=0, columnspan=3, sticky="nsew")
+frame3 = ctk.CTkFrame(
+        window, 
+        fg_color="#8baa89" 
+        ).grid(row=2, column=0, columnspan=3, sticky="nsew")
+
 question_msg = ctk.CTkLabel(frame3, text="Will you be my bridesmaid?", font=large_font, wraplength=500, justify="center")
 question_msg.grid(row=2,column=0, columnspan=3, padx=5, pady=5)
 
@@ -52,9 +65,8 @@ frame4 = ctk.CTkFrame(
         window, 
         width=600, 
         height=100, 
-        fg_color="#acc2ab", 
-        border_color="black", 
-        border_width=5)
+        fg_color="#8baa89" 
+        )
 frame4.grid(row=3, column=0, columnspan=3, sticky="nsew")
 
 yes_button = ctk.CTkButton(
