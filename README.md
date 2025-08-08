@@ -1,0 +1,24 @@
+# Documentation
+
+# Tasks 
+## Setup 
+### Basics
+- [x] initial layout structure
+### Features
+- [ ] add tam waving
+- [ ] add question
+- [ ] add buttons for answers
+- [ ] add bridesmaid
+- [ ] setup button callback functions
+## New Features
+- [ ] add confetti when someone answers for when one button is pressed 
+- [ ] add bridesmaid animation for when one button is pressed
+- [ ] add animation for tam waving 
+- [ ] add floating text to say some phrases
+    - [ ] hello, <name>
+    - [ ] ...
+- [ ] twinkling background animation
+#### Digital Art
+- [ ] confetti animation
+- [ ] tam waving animation 
+- [ ] each bridesmaids animations 
