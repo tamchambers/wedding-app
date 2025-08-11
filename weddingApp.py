@@ -63,8 +63,75 @@ def start_confetti(root):
 
     overlay.after(50, start_particles)
 
-def yes_yes_press():
-    print('button 2')
+   
+class GifAnimator:
+    def __init__(self, root, gif_path, num_cycles=3, delay=50):
+        self.root = root
+        self.gif_path = gif_path
+        self.num_cycles = num_cycles
+        self.delay = delay
+
+        self.frames = []
+        self.current_frame = 0
+        self.counter = 0
+        self.loop = None
+
+        self._load_frames()
+        print("Frames loaded:", len(self.frames))
+
+        # gif label
+        self.gif_label = ctk.CTkLabel(root, text="")
+        # self.gif_label.grid(row=0, column=0, padx=20, pady=20)
+        self.gif_label.place(relx=0.5, rely=0.5, anchor="center")
+        # self.gif_label.lift() # bring above
+    
+    def _load_frames(self, width=None, height=None):
+        """Load gif frames into memory"""
+        gif_img = Image.open(self.gif_path)
+        total_frames = gif_img.n_frames
+
+        for i in range(total_frames):
+            frame = tk.PhotoImage(file=self.gif_path, format= f"gif -index {i}")
+            self.frames.append(frame)
+    
+    def start(self):
+        self.animate()
+    
+    def animate(self):
+        # show current frame
+        self.gif_label.configure(image=self.frames[self.current_frame])
+        self.current_frame += 1
+
+        # end of cycle
+        if self.current_frame == len(self.frames):
+            self.current_frame = 0
+            self.counter += 1
+        
+        print(f"current frame = {self.current_frame}")
+        print(f"counter = {self.counter}")
+
+        # stop if reached cycle limit
+        if self.counter >= self.num_cycles:
+            self.stop()
+            return
+        # schedule next frame
+        self.loop = self.root.after(self.delay, self.animate)
+
+    def stop(self):
+        if self.loop:
+            self.root.after_cancel(self.loop)
+        self.root.destroy()
+        print("animation stopped")
+
+def yes_yes_press(root):
+    # create overlay canvas
+    overlay = tk.Canvas(window, bg=root.cget("bg"), highlightthickness=0)
+    overlay.place(relx=0, rely=0, relwidth=1, relheight=1)
+
+    # create and start animation
+    animator = GifAnimator(overlay, "assets/sample_gif.gif", num_cycles=5, delay=50)
+    overlay.after(20, animator.start)
+
 
 # window
 window = ctk.CTk(fg_color="#8baa89")
@@ -169,7 +236,7 @@ yes_yes_button = ctk.CTkButton(
         font=small_font, 
         hover_color="#5f7d54", 
         text_color="#0e120c",
-        command=yes_yes_press)
+        command=lambda: yes_yes_press(window))
 yes_yes_button.grid(row=3, column=1, padx=20, pady=20, sticky="ew")
 
 # run app 

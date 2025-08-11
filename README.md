@@ -13,7 +13,8 @@
 - [x] setup button callback functions
 
 ## New Features
-- [x] add confetti when someone answers for when one button is pressed 
+- [x] add confetti when someone answers for when one button is pressed
+- [x] use sample animation to implement feature
 - [ ] add bridesmaid animation for when one button is pressed
 - [ ] add animation for tam waving 
 - [ ] add floating text to say some phrases
