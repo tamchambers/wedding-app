@@ -18,8 +18,9 @@
 GREENS = {
         "bg": "#a3b899",
         "dark_bg": "#667b68",
-        "frame1": "#a3b899",
+        "frame1": "#8baa89",
         "frame2": "#eef3ee",
+        "frame3": "#BAC8BA",
         }
 
 TEXT = {
@@ -31,7 +32,7 @@ TEXT = {
 BUTTON = {
         "bg": "#eef3ee",
         "hover": "#C5C59C",
-        "text": "#1b2418",
+        "text": "#0e120c",
         }
 
 PARTICLES = {
@@ -44,5 +45,14 @@ PARTICLES = {
         "dusty_sage": "#a3b899",
         "warm_sage": "#A5BFA6",
         "dark_sage": "#6D765B"
+        }
+WINDOW = {
+        "width": 600,
+        "height": 800
+        }
+WIDGET_INFO = {
+        "height": 250,
+        "width": 600,
+        "padding": 25
         }
 

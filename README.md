@@ -8,7 +8,7 @@
 - [ ] put together some text for each person (something nice to say)
 #### Information Section
 - [ ] update the area with the information about the wedding
-	- [ ] add a lighter frame color to the information section
+	- [x] add a lighter frame color to the information section
 	- [x] move bridesmaid fig to the frame
 	- [ ] add bridemaid dress options with examples from the websites 
 		- [ ] BABARONI - Dusty Sage - Chiffon
@@ -32,7 +32,7 @@
 - [ ] change current "questions frame" to 
     - [x] remove actual question
     - [ ] add bridesmaid gif here
-    - [ ] create opening frame for more information 
+    - [x] create opening frame for more information 
         - [ ] before: bridesmaid animation 
         - [ ] after: more detailed information from [`info section`](#Information-Section) 
 
