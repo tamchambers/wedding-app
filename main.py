@@ -1,6 +1,15 @@
-from weddingApp import App 
+from oop import BuildWindow
+
+
+# class App:
+#     def __init__(self):
+#         # build first window to enter name 
+#         window = BuildWindow()
+#
+#         # build main window with question 
+
 
 if __name__ == "__main__":
-    app = App()
+    app = BuildWindow()
     app.mainloop()
 

@@ -4,33 +4,111 @@ from PIL import Image
 from utilities.animators import GifAnimator, TypingAnimator
 from utilities.particles_effect import start_confetti
 from utilities.helpers import on_resize
-from setup import WINDOW, GREENS, WIDGET_INFO, BUTTON
+from setup import GREENS, BUTTON, TEXT, WIDGET_INFO 
 
-class App(ctk.CTk):
-    def __init__(self):
-        super().__init__(fg_color=GREENS["bg"])
 
-        # window setup
-        self.geometry(f"{WINDOW['width']}x{WINDOW['height']}")
-        self.title("Hi!")
+class EntryWindow(ctk.CTkFrame):
+    def __init__(self, master, on_submit, **kwargs):
+        super().__init__(master, **kwargs)
+        self.on_submit = on_submit
+
+        # self.grid_columnconfigure(0, weight=1)
+        # self.grid_rowconfigure((0,1,2,3), weight=1)
+        
+        # --- enter name ---
+        # label
+        self.label = TypingAnimator(self, 
+                                    full_text="Hi from Tam! \nI have a surprise for you...",
+                                    font=self.master.medium_font,
+                                    width=300,
+                                    height=150,
+                                    delay=75)
+        self.label.pack(expand=True, fill="both")
+        
+        # show entry and button widgets
+        self.after(5000, self.show_widgets)
+
+    def show_widgets(self):
+        # --- entry widget ---
+        # label
+        self.label_name = ctk.CTkLabel(self, text="Please enter your name to see", font=self.master.small_font)
+        self.label_name.pack(anchor="w", padx=30)
+        
+        # entry 
+        self.entry = ctk.CTkEntry(self, font=self.master.small_font, text_color=TEXT["dark1"])
+        self.entry.pack(padx=30, fill="x")
+
+        # button 
+        self.button = ctk.CTkButton(
+                self, 
+                text="Submit", 
+                fg_color=BUTTON["bg"], 
+                font=self.master.small_font, 
+                hover_color=BUTTON["hover"], 
+                text_color=BUTTON["text"],
+                command=self.more_info,
+                )
+        self.button.pack(pady=10, padx=30, fill="x")
+    
+    def more_info(self):
+        # grab name from entry widget
+        self.name = self.entry.get()
+        print(self.name)
+
+        # input validation
+        if self.entry.get() == "":
+            self.label_name.configure(text="Error: Please enter a valid name.", font=self.master.small_font, text_color="red", wraplength=250)
+            # messagebox = ctk.CTkToplevel(fg_color=GREENS["frame2"])
+            # messagebox.geometry("300x150")
+            # label = ctk.CTkLabel(messagebox, text="Error: Please enter a valid name.", font=self.master.small_font, text_color="red", wraplength=250)
+            # label.pack(padx=20, pady=20)
+            # button = ctk.CTkButton(messagebox, text="Done", fg_color=BUTTON["bg"], font=self.master.small_font, hover_color=BUTTON["hover"], text_color=BUTTON["text"], command=messagebox.destroy)
+            # button.pack(padx=20)
+        else:
+
+
+            # clean up space
+            self.entry.destroy()
+            self.label_name.destroy()
+            self.button.destroy()
+        
+            # give more nice text 
+            self.label_more = TypingAnimator(self, 
+                                        full_text=f"this is more information for {self.name}",
+                                        font=self.master.medium_font,
+                                        width=300,
+                                        height=150,
+                                        delay=75)
+            self.label_more.pack(pady=10)
+
+            self.after(5000, self.display_button)
+
+    def display_button(self):
+        # include button to continue to question screen
+        self.continue_button = ctk.CTkButton(
+                self, 
+                text="continue", 
+                fg_color=BUTTON["bg"], 
+                font=self.master.small_font, 
+                hover_color=BUTTON["hover"], 
+                text_color=BUTTON["text"],
+                command=lambda n=self.name: self.submit_name(n))
+        self.continue_button.pack(pady=10, padx=30, fill="x")
+
+
+    def submit_name(self, name):
+        if self.on_submit:
+            self.on_submit(name)
+
+
+class MainWindow(ctk.CTkFrame):
+    def __init__(self, master, username, **kwargs):
+        super().__init__(master, **kwargs)
+        self.username = username
         
         # grid layout
         self.set_gridlayout(self, 4, 3)
-        
-        # font
-        self.small_font = ctk.CTkFont(family="Mynewhandwriting", size=30)
-        self.medium_font = ctk.CTkFont(family="Mynewhandwriting", size=45)
-        self.large_font = ctk.CTkFont(family="Mynewhandwriting", size=60)
-
-        # widgets
-        self.frame_width = WIDGET_INFO["width"]
-        self.frame_height = WIDGET_INFO["height"]
-        self.frame_pad = WIDGET_INFO["padding"]
-
         self.create_widgets()
-
-        # bind outer_board and inner_board with auto_wrap_labels function
-        self.bind("<Configure>", lambda e: on_resize(e, window=self))
 
     def create_frames(self, parent=None, row=0, col=0, cspan=3, padx=0, pady=0, fg_color=GREENS["bg"]):
         if parent is None:
@@ -76,9 +154,9 @@ class App(ctk.CTk):
         self.set_gridlayout(inner_board, 1, 1)
 
         # message label
-        name = "Tam"
+        name = self.username
         msg = f"Hi {name}!\n\nWill you be my bridesmaid?"
-        welcome_msg = TypingAnimator(inner_board, full_text=msg, font=self.medium_font, width=300, height=150)
+        welcome_msg = TypingAnimator(inner_board, full_text=msg, font=self.master.medium_font, width=300, height=150)
         welcome_msg.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
         welcome_msg.grid_propagate(False)
 
@@ -86,6 +164,7 @@ class App(ctk.CTk):
         heart_frame = self.create_frames(row=1, col=0)
         self.set_gridlayout(heart_frame, 1, 3)
         heart_frame.configure(width=600, height=50)
+
         # dynamically add hearts to frame 
         for col in range(3):
             heart_img = ctk.CTkImage(light_image=Image.open("assets/heart_doodles.png"), size=(64,64))
@@ -94,7 +173,7 @@ class App(ctk.CTk):
         # ---- info ----
         info_frame = self.create_frames(row=2,col=0)
         self.set_gridlayout(info_frame, 1, 1)
-        info_frame.configure(width=self.frame_width, height=self.frame_height)
+        info_frame.configure(width=self.master.frame_width, height=self.master.frame_height)
 
         self.write_info(info_frame)
 
@@ -107,7 +186,7 @@ class App(ctk.CTk):
                 button_frame, 
                 text="Yes!", 
                 fg_color=BUTTON["bg"], 
-                font=self.small_font, 
+                font=self.master.small_font, 
                 hover_color=BUTTON["hover"], 
                 text_color=BUTTON["text"],
                 command=lambda: start_confetti(self)
@@ -128,7 +207,7 @@ class App(ctk.CTk):
                 button_frame, 
                 text="More Info", 
                 fg_color=BUTTON["bg"], 
-                font=self.small_font, 
+                font=self.master.small_font, 
                 hover_color=BUTTON["hover"], 
                 text_color=BUTTON["text"],
                 command=lambda: self.press_info_btn(info_frame)
@@ -149,10 +228,10 @@ class App(ctk.CTk):
         inner_info_frame = ctk.CTkFrame(
                 master=parent, 
                 fg_color=GREENS["frame3"], 
-                width=self.frame_width, 
-                height=self.frame_height
+                width=self.master.frame_width, 
+                height=self.master.frame_height
                 )
-        inner_info_frame.grid(row=0, column=0, sticky="nsew", padx=self.frame_pad, pady=self.frame_pad)
+        inner_info_frame.grid(row=0, column=0, sticky="nsew", padx=self.master.frame_pad, pady=self.master.frame_pad)
         # set grid layout
         self.set_gridlayout(inner_info_frame, 1, 1)
         inner_info_frame.grid_propagate(False)  # lock inner size
@@ -194,7 +273,7 @@ class App(ctk.CTk):
         info_msg = ctk.CTkLabel(
             parent, 
             text=text, 
-            font=self.medium_font, 
+            font=self.master.medium_font, 
             wraplength=500, 
             justify="center",
             anchor="center"

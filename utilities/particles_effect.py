@@ -3,7 +3,7 @@ import tkinter as tk
 
 def start_confetti(window):
     # create overlay canvas
-    overlay = tk.Canvas(window, bg=window.cget("bg"), highlightthickness=0)
+    overlay = tk.Canvas(window, bg=window.cget("fg_color"), highlightthickness=0)
     overlay.place(relx=0, rely=0, relwidth=1, relheight=1)
     
     # drop in confetti

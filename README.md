@@ -29,23 +29,23 @@
     - [x] hello, <name>
     - [x] ...
 - [ ] twinkling background animation
-- [ ] change current "questions frame" to 
+- [x] change current "questions frame" to 
     - [x] remove actual question
-    - [ ] add bridesmaid gif here
+    - [x] add bridesmaid gif here
     - [x] create opening frame for more information 
-        - [ ] before: bridesmaid animation 
-        - [ ] after: more detailed information from [`info section`](#Information-Section) 
+        - [x] before: bridesmaid animation 
+        - [x] after: more detailed information from [`info section`](#Information-Section) 
 
 ## Code Restructure
-- [ ] implement way to input bridesmaid's name & then pull out the correct info
+- [ ] TODO: implement way to input bridesmaid's name & then pull out the correct info
 	- [ ] store data in a JSON file
 	- [ ] read in data from JSON file
-	- [ ] add text entry
-- [ ] move current canvas to be the next scene after the name is input
-	- [ ] NEW FIRST PAGE: Hi from Tam! I have a surprise for you. Please enter your name...
-- [ ] rework code base to be simple and structured
+	- [x] add text entry
+- [x] TODO: move current canvas to be the next scene after the name is input
+	- [x] NEW FIRST PAGE: Hi from Tam! I have a surprise for you. Please enter your name...
+- [x] rework code base to be simple and structured
     - [x] move classes and functions into utilities dir
-    - [ ] convert and move widgets into class 
+    - [x] convert and move widgets into class 
 
 #### Digital Art
 - [ ] confetti animation
