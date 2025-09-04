@@ -268,21 +268,62 @@ class MainWindow(ctk.CTkFrame):
         # ---- add bridesmaid image ----
         import glob
         import os
+        import random
+        # import sprites
         b = glob.glob("assets/bridesmaids/*.png")
+        
+        # track sprites 
+        self.sprites = []
+
         for i in range(len(b)):
+            # name 
             name = os.path.basename(b[i])[:-4]
+
+            # image size
             if name == "kortney":
                 w = 120
                 h = 165
             else:
                 w = 120 
                 h = 120 
+
+            # image position
+            x = 20 + i * 130 
+            y = 100
+
             bridesmaid_img = ctk.CTkImage(light_image=Image.open(b[i]), size=(w,h))
             bridesmaid_img_label = ctk.CTkLabel(inner_info_frame, image=bridesmaid_img, text="")
-            bridesmaid_img_label.grid(row=0, column=i, padx=5, pady=(75,0))
+            # bridesmaid_img_label.grid(row=0, column=i, padx=5, pady=(75,0))
+            bridesmaid_img_label.place(x=x, y=y)
             
             if name.upper() == self.username.upper():
-                ctk.CTkLabel(inner_info_frame, text="You", font=self.master.small_font).grid(row=1, column=i, pady=(0,75))
+                # ctk.CTkLabel(inner_info_frame, text="You", font=self.master.small_font).grid(row=1, column=i, pady=(0,75))
+                label = ctk.CTkLabel(inner_info_frame, text="You", font=self.master.small_font).place(x=x+(w//2)-10, y=y-50)
+
+            # Each sprite gets its own state
+            self.sprites.append({
+                    "widget": bridesmaid_img_label,
+                    "x": x,
+                    "y": y,
+                    "direction": 1,   # 1 = down, -1 = up
+                    "speed": random.uniform(0.2, 0.5),   # each can move differently
+                    })
+            
+            self.animate_image()
+
+    def animate_image(self):
+        for sprite in self.sprites:
+            # range 90 and 110
+            if sprite["y"] >= 110:
+                sprite["direction"] = -1
+            elif sprite["y"] <= 90:
+                sprite["direction"] = 1
+
+            sprite["y"] += sprite["direction"] * sprite["speed"]
+            if str(sprite["widget"]):
+                sprite["widget"].place(x=sprite["x"], y=sprite["y"])
+
+        self.animation_id = self.after(30, self.animate_image)
 
     def write_frame(self, parent, text, r=1, c=1):
         # create the inner frame
@@ -320,6 +361,9 @@ class MainWindow(ctk.CTkFrame):
         # clear old content in info_frame
         for widget in parent.winfo_children():
             widget.destroy()
+
+        if self.animation_id:
+            self.after_cancel(self.animation_id)
 
         if parent.click_count % 2 == 1:
             # Odd click → show "More Info"
