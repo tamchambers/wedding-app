@@ -94,9 +94,14 @@ class EntryWindow(ctk.CTkFrame):
         if self.on_submit:
             self.on_submit(name)
 
-    def error_name(self):
+    def error_name(self, event=None):
         self.label_name.configure(text="Error: Please enter a valid name.", font=self.master.small_font, text_color="red", wraplength=250)
         self.can_continue = False
+        self.entry.bind("<Key>", self.clear_error)
+
+    def clear_error(self, event=None):
+        self.label_name.configure(text="Please enter your name to see", text_color="black")
+        # print("clear")
 
     def load_text(self):
         with open('data/bridesmaids.json', 'r') as file:
@@ -123,6 +128,8 @@ class EntryWindow(ctk.CTkFrame):
         if self.name == "":
             self.error_name()
             return None
+        # else:
+        #     self.clear_error()
 
         text = self.search(self.name)
         if text:
