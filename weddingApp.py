@@ -238,7 +238,7 @@ class MainWindow(ctk.CTkFrame):
                 text_color=BUTTON["text"],
                 command=lambda: start_confetti(self)
                 )
-        yes_button.grid(row=3, column=0, padx=20, pady=20, sticky="ew")
+        yes_button.grid(row=3, column=0, padx=20, pady=0, sticky="ew")
 
         # yes_yes_button = ctk.CTkButton(
         #         button_frame, 
@@ -259,18 +259,32 @@ class MainWindow(ctk.CTkFrame):
                 text_color=BUTTON["text"],
                 command=lambda: self.press_info_btn(info_frame)
                 )
-        self.info_button.grid(row=3, column=1, padx=20, pady=20, sticky="ew")
+        self.info_button.grid(row=3, column=1, padx=20, pady=0, sticky="ew")
 
     def write_info(self, parent):
         # -- create frame to store information
-        inner_info_frame = self.write_frame(parent, text="color: sage green")
+        inner_info_frame = self.write_frame(parent, text="", r=2, c=4)
 
         # ---- add bridesmaid image ----
-        bridesmaid_img = ctk.CTkImage(light_image=Image.open("assets/bridesmaid1.png"), size=(125,125))
-        bridesmaid_img_label = ctk.CTkLabel(inner_info_frame, image=bridesmaid_img, text="")
-        bridesmaid_img_label.grid(row=1, column=0, padx=10, pady=10)
+        import glob
+        import os
+        b = glob.glob("assets/bridesmaids/*.png")
+        for i in range(len(b)):
+            name = os.path.basename(b[i])[:-4]
+            if name == "kortney":
+                w = 120
+                h = 165
+            else:
+                w = 120 
+                h = 120 
+            bridesmaid_img = ctk.CTkImage(light_image=Image.open(b[i]), size=(w,h))
+            bridesmaid_img_label = ctk.CTkLabel(inner_info_frame, image=bridesmaid_img, text="")
+            bridesmaid_img_label.grid(row=0, column=i, padx=5, pady=(75,0))
+            
+            if name.upper() == self.username.upper():
+                ctk.CTkLabel(inner_info_frame, text="You", font=self.master.small_font).grid(row=1, column=i, pady=(0,75))
 
-    def write_frame(self, parent, text):
+    def write_frame(self, parent, text, r=1, c=1):
         # create the inner frame
         inner_info_frame = ctk.CTkFrame(
                 master=parent, 
@@ -280,7 +294,7 @@ class MainWindow(ctk.CTkFrame):
                 )
         inner_info_frame.grid(row=0, column=0, sticky="nsew", padx=self.master.frame_pad, pady=self.master.frame_pad)
         # set grid layout
-        self.set_gridlayout(inner_info_frame, 1, 1)
+        self.set_gridlayout(inner_info_frame, r, c)
         inner_info_frame.grid_propagate(False)  # lock inner size
         
         # add the message
@@ -309,7 +323,10 @@ class MainWindow(ctk.CTkFrame):
 
         if parent.click_count % 2 == 1:
             # Odd click → show "More Info"
-            self.write_frame(parent, text="more info here")
+            frame=self.write_frame(parent, text="Colors: Sage Green and Ivory\n--------\nExamples:\n1. BABARONI: Dusty Sage (Chiffon)\n2. Kennedy Blue: Sage (Chiffon)\n\nThere is no requirement to purchase from these websites. These are merely examples :) Let's get together to finalize things !!")
+            swatches_img = ctk.CTkImage(light_image=Image.open(f"assets/swatches.png"), size=(100,125))
+            swatches_img_label = ctk.CTkLabel(frame, image=swatches_img, text="")
+            # swatches_img_label.grid(row=1, column=0, padx=0, pady=0)
             self.info_button.configure(text="Back")
         else:
             # Even click → call write_info
@@ -320,7 +337,7 @@ class MainWindow(ctk.CTkFrame):
         info_msg = ctk.CTkLabel(
             parent, 
             text=text, 
-            font=self.master.medium_font, 
+            font=self.master.small_font, 
             wraplength=500, 
             justify="center",
             anchor="center"

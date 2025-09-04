@@ -51,8 +51,8 @@ WINDOW = {
         "height": 800
         }
 WIDGET_INFO = {
-        "height": 250,
+        "height": 350,
         "width": 600,
-        "padding": 25
+        "padding": 20
         }
 

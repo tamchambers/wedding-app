@@ -1,4 +1,4 @@
-from oop import BuildWindow
+from windows_setup import BuildWindow
 
 
 # class App:
