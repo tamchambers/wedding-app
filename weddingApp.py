@@ -117,23 +117,32 @@ class EntryWindow(ctk.CTkFrame):
         for bride in brides:
             if name.lower() == bride['first_name'].lower():
                 return bride['words']
+            elif name.lower() == bride['last_name'].lower():
+                return bride['words']
+            elif name.lower() == " ".join([bride['first_name'], bride['last_name']]):
+                return bride['words']
+
 
         return None 
 
     def validate_name(self):
         self.can_continue = False
 
-        self.name = self.entry.get().strip()
+        name = self.entry.get().strip()
         
-        if self.name == "":
+        if name == "":
             self.error_name()
             return None
         # else:
         #     self.clear_error()
 
-        text = self.search(self.name)
+        text = self.search(name)
         if text:
-            self.can_continue = True 
+            self.can_continue = True
+            if len(name.split())>1:
+                self.name = name.split()[0].upper()
+            else:
+                self.name = name.upper()
             return text 
         else:
             self.error_name()

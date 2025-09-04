@@ -2,14 +2,27 @@
   "Bridesmaids": 
   [
     {
-      "first_name": "test",
-      "last_name": "lastname",
-      "words": "this is all the nice things I want to say about test"
+      "first_name": "tia",
+      "last_name": "chambers",
+      "words": "this is all the nice things I want to say about tia"
     },
     {
-      "first_name": "anotherone",
-      "last_name": "anotherlast",
-      "words": "these are the nice things that I want to say about anotherone"
+      "first_name": "kortney",
+      "last_name": "gray",
+      "words": "these are the nice things that I want to say about kortney"
     }
+,
+    {
+      "first_name": "uma",
+      "last_name": "dixit",
+      "words": "these are the nice things that I want to say about uma"
+    }
+,
+    {
+      "first_name": "joanna",
+      "last_name": "quansoon",
+      "words": "these are the nice things that I want to say about joanna"
+    }
+
   ]
 }
