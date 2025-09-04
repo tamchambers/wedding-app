@@ -1,0 +1,15 @@
+{
+  "Bridesmaids": 
+  [
+    {
+      "first_name": "test",
+      "last_name": "lastname",
+      "words": "this is all the nice things I want to say about test"
+    },
+    {
+      "first_name": "anotherone",
+      "last_name": "anotherlast",
+      "words": "these are the nice things that I want to say about anotherone"
+    }
+  ]
+}

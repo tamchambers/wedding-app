@@ -1,6 +1,7 @@
 import tkinter as tk 
 import customtkinter as ctk 
-from PIL import Image 
+from PIL import Image
+from customtkinter.windows.widgets.theme.theme_manager import json 
 from utilities.animators import GifAnimator, TypingAnimator
 from utilities.particles_effect import start_confetti
 from utilities.helpers import on_resize
@@ -11,6 +12,7 @@ class EntryWindow(ctk.CTkFrame):
     def __init__(self, master, on_submit, **kwargs):
         super().__init__(master, **kwargs)
         self.on_submit = on_submit
+        self.can_continue = True
 
         # self.grid_columnconfigure(0, weight=1)
         # self.grid_rowconfigure((0,1,2,3), weight=1)
@@ -53,28 +55,19 @@ class EntryWindow(ctk.CTkFrame):
     def more_info(self):
         # grab name from entry widget
         self.name = self.entry.get()
-        print(self.name)
 
         # input validation
-        if self.entry.get() == "":
-            self.label_name.configure(text="Error: Please enter a valid name.", font=self.master.small_font, text_color="red", wraplength=250)
-            # messagebox = ctk.CTkToplevel(fg_color=GREENS["frame2"])
-            # messagebox.geometry("300x150")
-            # label = ctk.CTkLabel(messagebox, text="Error: Please enter a valid name.", font=self.master.small_font, text_color="red", wraplength=250)
-            # label.pack(padx=20, pady=20)
-            # button = ctk.CTkButton(messagebox, text="Done", fg_color=BUTTON["bg"], font=self.master.small_font, hover_color=BUTTON["hover"], text_color=BUTTON["text"], command=messagebox.destroy)
-            # button.pack(padx=20)
-        else:
+        nice_text = self.validate_name() 
 
-
+        if self.can_continue:
             # clean up space
             self.entry.destroy()
             self.label_name.destroy()
             self.button.destroy()
-        
+
             # give more nice text 
             self.label_more = TypingAnimator(self, 
-                                        full_text=f"this is more information for {self.name}",
+                                        full_text=nice_text,
                                         font=self.master.medium_font,
                                         width=300,
                                         height=150,
@@ -82,6 +75,7 @@ class EntryWindow(ctk.CTkFrame):
             self.label_more.pack(pady=10)
 
             self.after(5000, self.display_button)
+
 
     def display_button(self):
         # include button to continue to question screen
@@ -100,6 +94,43 @@ class EntryWindow(ctk.CTkFrame):
         if self.on_submit:
             self.on_submit(name)
 
+    def error_name(self):
+        self.label_name.configure(text="Error: Please enter a valid name.", font=self.master.small_font, text_color="red", wraplength=250)
+        self.can_continue = False
+
+    def load_text(self):
+        with open('data/bridesmaids.json', 'r') as file:
+            data = json.load(file)
+        return data
+
+    def search(self, name):
+        # load text 
+        data = self.load_text()
+        # search by name 
+        brides = data.get('Bridesmaids', [])
+
+        for bride in brides:
+            if name.lower() == bride['first_name'].lower():
+                return bride['words']
+
+        return None 
+
+    def validate_name(self):
+        self.can_continue = False
+
+        self.name = self.entry.get().strip()
+        
+        if self.name == "":
+            self.error_name()
+            return None
+
+        text = self.search(self.name)
+        if text:
+            self.can_continue = True 
+            return text 
+        else:
+            self.error_name()
+            return None 
 
 class MainWindow(ctk.CTkFrame):
     def __init__(self, master, username, **kwargs):
