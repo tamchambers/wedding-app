@@ -5,7 +5,7 @@ from customtkinter.windows.widgets.theme.theme_manager import json
 from utilities.animators import GifAnimator, TypingAnimator
 from utilities.particles_effect import start_confetti
 from utilities.helpers import on_resize
-from setup import GREENS, BUTTON, TEXT, WIDGET_INFO 
+from configs import GREENS, BUTTON, TEXT, WIDGET_INFO 
 
 
 class EntryWindow(ctk.CTkFrame):
@@ -119,7 +119,7 @@ class EntryWindow(ctk.CTkFrame):
                 return bride['words']
             elif name.lower() == bride['last_name'].lower():
                 return bride['words']
-            elif name.lower() == " ".join([bride['first_name'], bride['last_name']]):
+            elif name.lower() == " ".join([bride['first_name'].lower(), bride['last_name'].lower()]):
                 return bride['words']
 
 
@@ -207,7 +207,7 @@ class MainWindow(ctk.CTkFrame):
 
         # message label
         name = self.username
-        msg = f"Hi {name}!\n\nWill you be my bridesmaid?"
+        msg = f"{name}!\n\nWill you be my bridesmaid?!"
         welcome_msg = TypingAnimator(inner_board, full_text=msg, font=self.master.medium_font, width=300, height=150)
         welcome_msg.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
         welcome_msg.grid_propagate(False)
