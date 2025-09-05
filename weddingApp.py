@@ -67,7 +67,7 @@ class EntryWindow(ctk.CTkFrame):
 
             # give more nice text 
             self.label_more = TypingAnimator(self, 
-                                        full_text=nice_text,
+                                        full_text=nice_text+" And so, I would like to ask...",
                                         font=self.master.medium_font,
                                         width=300,
                                         height=150,
@@ -95,7 +95,7 @@ class EntryWindow(ctk.CTkFrame):
             self.on_submit(name)
 
     def error_name(self, event=None):
-        self.label_name.configure(text="Error: Please enter a valid name.", font=self.master.small_font, text_color="red", wraplength=250)
+        self.label_name.configure(text="Sorry I can't find your name. Please try again.", font=self.master.small_font, text_color="red", wraplength=250)
         self.can_continue = False
         self.entry.bind("<Key>", self.clear_error)
 
@@ -140,9 +140,9 @@ class EntryWindow(ctk.CTkFrame):
         if text:
             self.can_continue = True
             if len(name.split())>1:
-                self.name = name.split()[0].upper()
+                self.name = name.split()[0][0].upper()+name.split()[0][1:].lower()
             else:
-                self.name = name.upper()
+                self.name = name[0].upper()+name[1:].lower()
             return text 
         else:
             self.error_name()
@@ -154,8 +154,13 @@ class MainWindow(ctk.CTkFrame):
         self.username = username
         
         # grid layout
-        self.set_gridlayout(self, 4, 3)
+        self.set_gridlayout(self, 4, 3) 
         self.create_widgets()
+        
+        # add bg image 
+        # bg_img = ctk.CTkImage(light_image=Image.open("assets/TransparentBg.png"), size=(600,800))
+        # bg_img_label = ctk.CTkLabel(self, image=bg_img, text="")
+        # bg_img_label.place(x=0, y=0)
 
     def create_frames(self, parent=None, row=0, col=0, cspan=3, padx=0, pady=0, fg_color=GREENS["bg"]):
         if parent is None:
@@ -263,7 +268,7 @@ class MainWindow(ctk.CTkFrame):
 
     def write_info(self, parent):
         # -- create frame to store information
-        inner_info_frame = self.write_frame(parent, text="", r=2, c=4)
+        inner_info_frame = self.write_frame(parent, text="", r=2, c=4, fg_color="transparent")
 
         # ---- add bridesmaid image ----
         import glob
@@ -312,24 +317,29 @@ class MainWindow(ctk.CTkFrame):
             self.animate_image()
 
     def animate_image(self):
-        for sprite in self.sprites:
-            # range 90 and 110
-            if sprite["y"] >= 110:
-                sprite["direction"] = -1
-            elif sprite["y"] <= 90:
-                sprite["direction"] = 1
+        try:
+            for sprite in self.sprites:
+                # range 90 and 110
+                if sprite["y"] >= 110:
+                    sprite["direction"] = -1
+                elif sprite["y"] <= 90:
+                    sprite["direction"] = 1
 
-            sprite["y"] += sprite["direction"] * sprite["speed"]
-            if str(sprite["widget"]):
-                sprite["widget"].place(x=sprite["x"], y=sprite["y"])
+                sprite["y"] += sprite["direction"] * sprite["speed"]
+                if str(sprite["widget"]):
+                    sprite["widget"].place(x=sprite["x"], y=sprite["y"])
 
-        self.animation_id = self.after(30, self.animate_image)
+            self.animation_id = self.after(30, self.animate_image)
 
-    def write_frame(self, parent, text, r=1, c=1):
+        except tk.TclError:
+            # widget/frame already destroyed
+            pass
+
+    def write_frame(self, parent, text, r=1, c=1, fg_color=GREENS["frame3"]):
         # create the inner frame
         inner_info_frame = ctk.CTkFrame(
                 master=parent, 
-                fg_color=GREENS["frame3"], 
+                fg_color=fg_color, 
                 width=self.master.frame_width, 
                 height=self.master.frame_height
                 )
