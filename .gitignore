@@ -4,3 +4,7 @@ __pycache__
 WeddingApp.xcworkspace/
 # tests/
 planning/
+
+#WeddingApp.spec
+build/
+dist/

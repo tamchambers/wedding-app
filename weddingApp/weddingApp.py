@@ -1,10 +1,9 @@
 import tkinter as tk 
 import customtkinter as ctk 
 from PIL import Image
-from customtkinter.windows.widgets.theme.theme_manager import json 
+import json 
 from utilities.animators import GifAnimator, TypingAnimator
 from utilities.particles_effect import start_confetti
-from utilities.helpers import on_resize
 from configs import GREENS, BUTTON, TEXT, WIDGET_INFO 
 
 
