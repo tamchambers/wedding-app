@@ -5,6 +5,9 @@ import json
 from utilities.animators import GifAnimator, TypingAnimator
 from utilities.particles_effect import start_confetti
 from configs import GREENS, BUTTON, TEXT, WIDGET_INFO 
+import glob
+import os
+import random
 
 
 class EntryWindow(ctk.CTkFrame):
@@ -13,13 +16,9 @@ class EntryWindow(ctk.CTkFrame):
         self.on_submit = on_submit
         self.can_continue = True
 
-        # self.grid_columnconfigure(0, weight=1)
-        # self.grid_rowconfigure((0,1,2,3), weight=1)
-        
-        # --- enter name ---
-        # label
+        # opening hello label
         self.label = TypingAnimator(self, 
-                                    full_text="Hi from Tam! \nI have a surprise for you...",
+                                    full_text="Hi!!\nI have a surprise for you...",
                                     font=self.master.medium_font,
                                     width=300,
                                     height=150,
@@ -30,7 +29,7 @@ class EntryWindow(ctk.CTkFrame):
         self.after(5000, self.show_widgets)
 
     def show_widgets(self):
-        # --- entry widget ---
+        # NAME ENTRY WIDGET
         # label
         self.label_name = ctk.CTkLabel(self, text="Please enter your name to see", font=self.master.small_font)
         self.label_name.pack(anchor="w", padx=30)
@@ -94,14 +93,14 @@ class EntryWindow(ctk.CTkFrame):
             self.on_submit(name)
 
     def error_name(self, event=None):
+        # entry validation message for entering bridesmaids names 
         self.label_name.configure(text="Sorry I can't find your name. Please try again.", font=self.master.small_font, text_color="red", wraplength=250)
         self.can_continue = False
         self.entry.bind("<Key>", self.clear_error)
 
     def clear_error(self, event=None):
         self.label_name.configure(text="Please enter your name to see", text_color="black")
-        # print("clear")
-
+ 
     def load_text(self):
         with open('data/bridesmaids.json', 'r') as file:
             data = json.load(file)
@@ -120,8 +119,6 @@ class EntryWindow(ctk.CTkFrame):
                 return bride['words']
             elif name.lower() == " ".join([bride['first_name'].lower(), bride['last_name'].lower()]):
                 return bride['words']
-
-
         return None 
 
     def validate_name(self):
@@ -132,18 +129,19 @@ class EntryWindow(ctk.CTkFrame):
         if name == "":
             self.error_name()
             return None
-        # else:
-        #     self.clear_error()
 
+        # search if the entered name is found in the bridesmaids.json file 
         text = self.search(name)
         if text:
             self.can_continue = True
+            # ensuring that first letter of name is capitalized before storing for later use
             if len(name.split())>1:
                 self.name = name.split()[0][0].upper()+name.split()[0][1:].lower()
             else:
                 self.name = name[0].upper()+name[1:].lower()
             return text 
         else:
+            # entered name is not found in the bridesmaids.json file
             self.error_name()
             return None 
 
@@ -156,12 +154,8 @@ class MainWindow(ctk.CTkFrame):
         self.set_gridlayout(self, 4, 3) 
         self.create_widgets()
         
-        # add bg image 
-        # bg_img = ctk.CTkImage(light_image=Image.open("assets/TransparentBg.png"), size=(600,800))
-        # bg_img_label = ctk.CTkLabel(self, image=bg_img, text="")
-        # bg_img_label.place(x=0, y=0)
-
     def create_frames(self, parent=None, row=0, col=0, cspan=3, padx=0, pady=0, fg_color=GREENS["bg"]):
+        # generalized function that handles creation of frames (basis for this customtkinter project)
         if parent is None:
             parent = self
         frame = ctk.CTkFrame(self, fg_color=fg_color)
@@ -184,16 +178,16 @@ class MainWindow(ctk.CTkFrame):
             frame.grid_columnconfigure(ii, weight=1)
 
     def create_widgets(self):
-        # ---- bride waving ----
         frame1 = self.create_frames(0,0)
         self.set_gridlayout(frame1, 1, 2)
         frame1.configure(width=600, height=250)
 
+        # BRIDE WAVING IMAGE
         bride_img = ctk.CTkImage(light_image=Image.open("assets/bride_waving.png"), size=(200,200))
         bride_img_label = ctk.CTkLabel(frame1, image=bride_img, text="")
         bride_img_label.grid(row=0, column=0, padx=10, pady=10)
 
-        # ---- welcome message  ----
+        # WELCOME MESSAGE 
         # message border 1
         outer_board = ctk.CTkFrame(frame1, fg_color=GREENS["frame3"])
         outer_board.grid(row=0, column=1, columnspan=2, padx=(0,30), pady=30, sticky="nsew")
@@ -211,7 +205,7 @@ class MainWindow(ctk.CTkFrame):
         welcome_msg.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
         welcome_msg.grid_propagate(False)
 
-        # ---- hearts  ----
+        # HEARTS IMAGES 
         heart_frame = self.create_frames(row=1, col=0)
         self.set_gridlayout(heart_frame, 1, 3)
         heart_frame.configure(width=600, height=50)
@@ -221,18 +215,20 @@ class MainWindow(ctk.CTkFrame):
             heart_img = ctk.CTkImage(light_image=Image.open("assets/heart_doodles.png"), size=(64,64))
             ctk.CTkLabel(heart_frame, image=heart_img, text="").grid(row=1, column=col, padx=10, pady=10)
 
-        # ---- info ----
+        # BRIDESMAIDS INFORMATION FRAME
         info_frame = self.create_frames(row=2,col=0)
         self.set_gridlayout(info_frame, 1, 1)
         info_frame.configure(width=self.master.frame_width, height=self.master.frame_height)
 
         self.write_info(info_frame)
 
-        # ---- buttons ----
+        # BUTTONS
         button_frame = self.create_frames(row=3, pady=(0,20))
         self.set_gridlayout(button_frame, 1, 2)
         button_frame.configure(width=600, height=20)
-
+        
+        # yes button 
+        # (NOTE: if would be cool to add a way to notify you after someone clicks yes!)
         yes_button = ctk.CTkButton(
                 button_frame, 
                 text="Yes!", 
@@ -244,16 +240,7 @@ class MainWindow(ctk.CTkFrame):
                 )
         yes_button.grid(row=3, column=0, padx=20, pady=0, sticky="ew")
 
-        # yes_yes_button = ctk.CTkButton(
-        #         button_frame, 
-        #         text="Hell Yeah!!!", 
-        #         fg_color=BUTTON["bg"], 
-        #         font=self.small_font, 
-        #         hover_color=BUTTON["hover"], 
-        #         text_color=BUTTON["text"],
-        #         command=lambda: yes_yes_press(self))
-        # yes_yes_button.grid(row=3, column=1, padx=20, pady=20, sticky="ew")
-
+        # button that calls press_info_btn() to display more information for the bridemaids
         self.info_button = ctk.CTkButton(
                 button_frame, 
                 text="More Info", 
@@ -266,24 +253,23 @@ class MainWindow(ctk.CTkFrame):
         self.info_button.grid(row=3, column=1, padx=20, pady=0, sticky="ew")
 
     def write_info(self, parent):
-        # -- create frame to store information
+        # This is the default view under the hearts images 
+        # create frame to store images
         inner_info_frame = self.write_frame(parent, text="", r=2, c=4, fg_color="transparent")
 
-        # ---- add bridesmaid image ----
-        import glob
-        import os
-        import random
+        # add all bridesmaids images
         # import sprites
         b = glob.glob("assets/bridesmaids/*.png")
         
-        # track sprites 
+        # initialize to track sprites info
         self.sprites = []
 
         for i in range(len(b)):
-            # name 
+            # get name from glob.glob filenames
             name = os.path.basename(b[i])[:-4]
 
             # image size
+            # (arbitrary, based on size of images)
             if name == "kortney":
                 w = 120
                 h = 165
@@ -292,33 +278,37 @@ class MainWindow(ctk.CTkFrame):
                 h = 120 
 
             # image position
+            # (arbitrary, based on size of images and frame borders)
             x = 20 + i * 130 
             y = 100
-
+            
+            # add bridesmaids image
             bridesmaid_img = ctk.CTkImage(light_image=Image.open(b[i]), size=(w,h))
             bridesmaid_img_label = ctk.CTkLabel(inner_info_frame, image=bridesmaid_img, text="")
-            # bridesmaid_img_label.grid(row=0, column=i, padx=5, pady=(75,0))
             bridesmaid_img_label.place(x=x, y=y)
             
             if name.upper() == self.username.upper():
-                # ctk.CTkLabel(inner_info_frame, text="You", font=self.master.small_font).grid(row=1, column=i, pady=(0,75))
+                # add label next to the image representing the user
                 label = ctk.CTkLabel(inner_info_frame, text="You", font=self.master.small_font).place(x=x+(w//2)-10, y=y-50)
 
-            # Each sprite gets its own state
+            # update self.sprites with information for each bridesmaid image
             self.sprites.append({
                     "widget": bridesmaid_img_label,
                     "x": x,
                     "y": y,
                     "direction": 1,   # 1 = down, -1 = up
-                    "speed": random.uniform(0.2, 0.5),   # each can move differently
+                    "speed": random.uniform(0.2, 0.5),   # each can move differently (arbitrary)
                     })
             
+            # call animate for bridesmaid
             self.animate_image()
 
     def animate_image(self):
+        # This function "animates" the bridesmaids images by moving them up and down at a random speed. It is a helper to write_info()
         try:
             for sprite in self.sprites:
-                # range 90 and 110
+                # amount image moves up and down (range 90 to 110)
+                # this has to be within the border of the frame to look nice
                 if sprite["y"] >= 110:
                     sprite["direction"] = -1
                 elif sprite["y"] <= 90:
@@ -327,7 +317,8 @@ class MainWindow(ctk.CTkFrame):
                 sprite["y"] += sprite["direction"] * sprite["speed"]
                 if str(sprite["widget"]):
                     sprite["widget"].place(x=sprite["x"], y=sprite["y"])
-
+            
+            # storing in animation_id so that we can kill this operation later if we need to
             self.animation_id = self.after(30, self.animate_image)
 
         except tk.TclError:
@@ -335,6 +326,7 @@ class MainWindow(ctk.CTkFrame):
             pass
 
     def write_frame(self, parent, text, r=1, c=1, fg_color=GREENS["frame3"]):
+        # This is a helper function used by press_info_btn()
         # create the inner frame
         inner_info_frame = ctk.CTkFrame(
                 master=parent, 
@@ -354,6 +346,7 @@ class MainWindow(ctk.CTkFrame):
 
 
     def popup_animate_btn(self, root):
+        # NOTE: currently not in use but shows how the gif animator can be implemented
         # create overlay canvas
         overlay = tk.Canvas(self, bg=root.cget("bg"), highlightthickness=0)
         overlay.place(relx=0, rely=0, relwidth=1, relheight=1)
@@ -371,18 +364,16 @@ class MainWindow(ctk.CTkFrame):
         for widget in parent.winfo_children():
             widget.destroy()
 
+        # if operation is still running, cancel it so that we can show new information
         if self.animation_id:
             self.after_cancel(self.animation_id)
 
         if parent.click_count % 2 == 1:
-            # Odd click → show "More Info"
-            frame=self.write_frame(parent, text="Colors: Sage Green and Ivory\n--------\nExamples:\n1. BABARONI: Dusty Sage (Chiffon)\n2. Kennedy Blue: Sage (Chiffon)\n\nThere is no requirement to purchase from these websites. These are merely examples :) Let's get together to finalize things !!")
-            swatches_img = ctk.CTkImage(light_image=Image.open(f"assets/swatches.png"), size=(100,125))
-            swatches_img_label = ctk.CTkLabel(frame, image=swatches_img, text="")
-            # swatches_img_label.grid(row=1, column=0, padx=0, pady=0)
+            # odd number clicks show "More Info" for the bridesmaid
+            frame=self.write_frame(parent, text="Colors: Sage Green and Ivory\n--------\nExamples:\n1. Example 1\n2. Example 2\n\nThere is no requirement to purchase from these websites. These are merely examples :) Let's get together to finalize things !!")
             self.info_button.configure(text="Back")
         else:
-            # Even click → call write_info
+            # even number clicks call the write_info function (default scene with bridesmaids images)
             self.write_info(parent)
             self.info_button.configure(text="More Info")
 

@@ -1,20 +1,3 @@
-# colors in use
-# - "#667b68"
-# "#8baa89" - bg sage 
-# - "#a3b899" - dusty sage 
-# "#acc2ab"
-# - "#eef3ee" - ivory
-# - "#C5C59C" - button hover
-
-# extras
-# "#fceee9" - super pale pink
-# "#f8d3c5" - peach 
-# "#B2C2B2" - light sage 
-# "#BAC8BA" - cool sage 
-# "#A5BFA6" - warm sage 
-# - "#D1E0D1" - whispering sage 
-# "#A9BFA0" - olive sage 
-# - "#6D765B" - dark sage 
 GREENS = {
         "bg": "#a3b899",
         "dark_bg": "#667b68",

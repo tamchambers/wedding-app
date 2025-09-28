@@ -7,26 +7,24 @@ warnings.filterwarnings("ignore", message="CTkLabel Warning: Given image is not 
 
 class GifAnimator:
     def __init__(self, root, gif_path, num_cycles=3, delay=50):
-        self.root = root
-        self.gif_path = gif_path
-        self.num_cycles = num_cycles
-        self.delay = delay
+        self.root = root                # root canvas 
+        self.gif_path = gif_path        # path to gif
+        self.num_cycles = num_cycles    # number of times to loop gif
+        self.delay = delay              # gif delay
 
         self.frames = []
         self.current_frame = 0
-        self.counter = 0
+        self.counter = 0                # used to counter number of times gif has played
         self.loop = None
 
-        self._load_frames()
+        self.load_frames()
 
         # gif label
         self.gif_label = ctk.CTkLabel(root, text="")
-        # self.gif_label.grid(row=0, column=0, padx=20, pady=20)
         self.gif_label.place(relx=0.5, rely=0.5, anchor="center")
-        # self.gif_label.lift() # bring above
     
-    def _load_frames(self, width=None, height=None):
-        """Load gif frames into memory"""
+    def load_frames(self, width=None, height=None):
+        # load gif frames
         gif_img = Image.open(self.gif_path)
         total_frames = gif_img.n_frames
 
@@ -38,12 +36,14 @@ class GifAnimator:
         self.animate()
     
     def animate(self):
-        # show current frame
+        # gifs have to be displayed frame by frame in order to create the animation
+        # show current frame and update it
         self.gif_label.configure(image=self.frames[self.current_frame])
         self.current_frame += 1
 
-        # end of cycle
+        # if at the end of the frames
         if self.current_frame == len(self.frames):
+            # reset current_frame and update the counter
             self.current_frame = 0
             self.counter += 1
         
@@ -51,6 +51,7 @@ class GifAnimator:
         if self.counter >= self.num_cycles:
             self.stop()
             return
+        
         # schedule next frame
         self.loop = self.root.after(self.delay, self.animate)
 
@@ -63,29 +64,36 @@ class GifAnimator:
 class TypingAnimator(ctk.CTkLabel):
     def __init__(self, master, full_text="", delay=50, **kwargs):
         super().__init__(master, text="", **kwargs)
-        self.full_text = full_text
-        self.delay = delay
-        self._char_index = 0
-        self.typing_job = None
+        self.full_text = full_text      # all text to animate
+        self.delay = delay              # typing delay
+        self.char_index = 0             # index for text
+        self.typing_job = None          # helps control typing 
         self.start()
 
     def start(self):
+        # label starts out blank
         self.configure(text="")
-        self._char_index = 0 
-        self._type_next_char()
+        self.char_index = 0 
+        # add next character (add the start, its the first letter)
+        self.type_next_char()
 
-    def _type_next_char(self):
-        if self._char_index < len(self.full_text):
-            self.configure(text=self.cget("text") + self.full_text[self._char_index])
-            next_char = self.full_text[self._char_index]
-
+    def type_next_char(self):
+        # if there is still more text to type
+        if self.char_index < len(self.full_text):
+            # update label with next character in the text
+            self.configure(text=self.cget("text") + self.full_text[self.char_index])
+            
+            next_char = self.full_text[self.char_index]
+            # pause longer at breakpoints in text
             if next_char == "\n":
                 pause = 300
             else:
                 pause = self.delay
 
-            self._char_index += 1
-            self.typing_job = self.after(pause, self._type_next_char)
+            # update the char_index to get the next letter
+            self.char_index += 1
+            # update typing_job to continue add next character
+            self.typing_job = self.after(pause, self.type_next_char)
         else:
             return
 
