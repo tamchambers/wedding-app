@@ -1,10 +1,12 @@
 # WeddingApp: a Python-based GUI App 
 
-This is a simple, cute little Python-based GUI app that I created to ask my potential bridemaids a very important question :)
-The app was written using mainly *customtkinter* because is it beginner-friendly while adding some additional capabilities to Python's builtin *tkinter* package.
+This is a simple, cute little Python-based GUI app that I created to ask my potential bridemaids a very important question :) 
+The app was written using mainly *customtkinter* because is it beginner-friendly while adding some additional capabilities to Python's builtin *tkinter* package. 
 
 ## My Motivation (in case you're interested)
-I'm not a software engineer by any means, but I've grown increasingly interested in this side of the internet. I was inspired to make an app using tkinter after completing Clear Code's free youtube course ["The ultimate introduction to modern GUIs in Python \[with tkinter\]"](https://www.youtube.com/watch?v=mop6g-c5HEY). Please go check them out and support the great content they put out!
+I'm not an app developer; I'm a hobbyist at best, but I've grown increasingly interested in this side of the internet. I was inspired to make an app using tkinter after completing Clear Code's free youtube course ["The ultimate introduction to modern GUIs in Python \[with tkinter\]"](https://www.youtube.com/watch?v=mop6g-c5HEY). Please go check them out and support the great content they put out!
+
+As my first project on Github and my first GUI app, this was a fun learning experience!
 
 # Features
 1. **Validated Name Entry**: Name entry field that only accepts valid potential bridemaids names. The accepted names can be modified in data/bridemaids.json file. 
@@ -13,11 +15,13 @@ I'm not a software engineer by any means, but I've grown increasingly interested
 4. **Sample Images**: Sample images for four bridemaids and one bride are provided. The bridesmaids images can be modified or replaced in the assets/bridemaids/ folder, and the bride image can be modified or replaced in the assets/ folder.
 5. **Confetti "Animation"**: Confetti falls from top of window when the *Yes* button is selected and was controlled by a custom `start_confetti` class.
 # Screenshots
-Opening window with the validated name entry field
-![Screenshot of the name entry](assets/opening-window.png)
+Opening window with the validated name entry field<br>
+<img src="assets/opening-window.png" alt="Screenshot" width="40%"/>
 
-Main window after submiting a valid name and displaying the animated text
-![Screenshot of the main window](assets/main-window.png)
+Main window after submiting a valid name with an important question<br>
+<img src="assets/main-window.png" alt="Screenshot" width="40%"/>
+- The label "You" will appear next to the image corresponding to the name entered
+- Images for each person can by swapped out in the assets/bridesmaids/ folder. The bridesmaids filenames should match the names listed in the data/bridemaids.json file.
 
 # Installation
 Download the zip file or clone the github repo
@@ -27,21 +31,21 @@ Download the zip file or clone the github repo
 2. **Create a virtual environment (recommended)**
 <br>Open your terminal or command prompt and navigate to the directory where you stored the extracted WeddingApp folder.
 
-```bash
-cd WeddingApp
-```
+    ```bash
+    cd WeddingApp
+    ```
 
-<br>Set up the virtual environment
+    <br>Set up the virtual environment
     
-```bash
-python -m venv .venv
-```
+    ```bash
+    python -m venv .venv
+    ```
 
-<br>Activate the virtual environment
-```bash
-source .venv\Scripts\activate   # Windows
-source .venv\bin\activate       # macOS/Linux
-```
+    <br>Activate the virtual environment
+    ```bash
+    source .venv\Scripts\activate   # Windows
+    source .venv\bin\activate       # macOS/Linux
+    ```
 3. **Install dependencies**
 
     ```bash 
@@ -69,14 +73,15 @@ The code should work with python version >= 3.9. However, this was loosely teste
 
 
 ### Packaging the app
-I compiled the python code for **WeddingApp** using an open-source package called *pyinstaller* and shared the executable file with my friends. 
-<br>**Known issues with this method**
-- packaged executables being flagged as a virus when sharing via cloud services
-- if able to download, antivirus may still flag since it is not a signed application
+I compiled the python code for **WeddingApp** using an open-source package called *pyinstaller* and shared the executable file with my friends.<br>
+
+**Known issues with this method**
+- Packaged executables being flagged as a virus when sharing via cloud services.
+- If able to download, antivirus may still flag since it is not a signed application.
 
 **Possible solutions**
-- share source code and walk through setup
-- leverage free online hosting services (haven't done much research myself but I've heard great things)
+- Share source code and walk through setup.
+- Leverage free online hosting services (haven't done much research myself but I've heard great things).
 
 > NOTE:
 > Regardless of technical difficulties when distributing the app, I did enjoy the learning process from using *pyinstaller*.
