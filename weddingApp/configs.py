@@ -1,3 +1,5 @@
+# This file can be used to standardize color schemes and GUI settings.
+
 GREENS = {
         "bg": "#a3b899",
         "dark_bg": "#667b68",

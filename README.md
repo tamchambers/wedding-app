@@ -1,42 +1,85 @@
 # WeddingApp: a Python-based GUI App 
 
-This is a simple, cute little GUI app that I created to ask my potential bridemaids a very important question :)
-The GUI app is written using mainly *customtkinter* because is it beginner-friendly while adding some additional capabilities to Python's builtin *tkinter* package.
+This is a simple, cute little Python-based GUI app that I created to ask my potential bridemaids a very important question :)
+The app was written using mainly *customtkinter* because is it beginner-friendly while adding some additional capabilities to Python's builtin *tkinter* package.
 
 ## My Motivation (in case you're interested)
 I'm not a software engineer by any means, but I've grown increasingly interested in this side of the internet. I was inspired to make an app using tkinter after completing Clear Code's free youtube course ["The ultimate introduction to modern GUIs in Python \[with tkinter\]"](https://www.youtube.com/watch?v=mop6g-c5HEY). Please go check them out and support the great content they put out!
 
-## Features
-1. Name entry field that only accepts valid potential bridemaids names. 
-2. Kind words specific to each person displayed using a typing animator.
-3. Gif animator if you want to display gifs instead of still images.
-4. Some cute sample images for four bridemaids and one bride.
-5. A helper function to auto-wrap *customtkinter* labels.
-6. An unellegant function for displaying confetti.
+# Features
+1. **Validated Name Entry**: Name entry field that only accepts valid potential bridemaids names. The accepted names can be modified in data/bridemaids.json file. 
+2. **Animated Text**: Text specific each person appears character-by-character after submitting a valid name. The text can be modified in data/bridemaids.json.
+3. **Animated Images**: Looping animated images controlled by a custom `GifAnimator` class.
+4. **Sample Images**: Sample images for four bridemaids and one bride are provided. The bridesmaids images can be modified or replaced in the assets/bridemaids/ folder, and the bride image can be modified or replaced in the assets/ folder.
+5. **Confetti "Animation"**: Confetti falls from top of window when the *Yes* button is selected and was controlled by a custom `start_confetti` class.
+# Screenshots
+Opening window with the validated name entry field
+![Screenshot of the name entry](assets/opening-window.png)
 
-## How I packaged the app
-I compiled the python code for **WeddingApp** using an open-source package called *pyinstaller* and shared the executable file with my friends. 
+Main window after submiting a valid name and displaying the animated text
+![Screenshot of the main window](assets/main-window.png)
 
-> [!NOTE]
-> I had some problems with *pyinstaller* packaged executables being flagged as a virus when sharing via cloud services. However, I did enjoy the learning process from using *pyinstaller*.
+# Installation
+Download the zip file or clone the github repo
 
-## Installation
-There are a few options for running the app on your system:
-1. Download the zip file for the github project 
-2. Clone the repository and run the python code
+1. **Clone the repository**
 
-    The code should work with python version >= 3.9. However, this was loosely tested, so I have provided the versions for python and packages based on the operating system that I used when packaging the app.
+2. **Create a virtual environment (recommended)**
+<br>Open your terminal or command prompt and navigate to the directory where you stored the extracted WeddingApp folder.
+
+```bash
+cd WeddingApp
+```
+
+<br>Set up the virtual environment
     
-    **Requirements**
-    | OS | Python Version | Packages |
-    |----|----------------|----------|
-    | macOS | python 3.12 | customtkinter==5.2.2 |
-    |       |             | darkdetect==0.8.0 |
-    |       |             | packaging==25.0 |
-    |       |             | pillow==11.3.0 |
-    |-------|-------------|----------------|
-    | windows 11 | python 3.9 | customtkinter==5.2.2 |
-    |       |             | darkdetect==0.8.0 |
-    |       |             | packaging==25.0 |
-    |       |             | pillow==11.3.0 |
+```bash
+python -m venv .venv
+```
 
+<br>Activate the virtual environment
+```bash
+source .venv\Scripts\activate   # Windows
+source .venv\bin\activate       # macOS/Linux
+```
+3. **Install dependencies**
+
+    ```bash 
+    pip install -r requirements.txt
+    ```
+
+## Run the app
+```bash
+python main.py
+```
+
+## Notes
+The code should work with python version >= 3.9. However, this was loosely tested. Below are the tested versions.
+    
+| OS | Python Version | Packages |
+|----|----------------|----------|
+| macOS | python 3.12 | customtkinter==5.2.2 |
+|       |             | darkdetect==0.8.0 |
+|       |             | packaging==25.0 |
+|       |             | pillow==11.3.0 |
+| Windows 11 | python 3.9 | customtkinter==5.2.2 |
+|       |             | darkdetect==0.8.0 |
+|       |             | packaging==25.0 |
+|       |             | pillow==11.3.0 |
+
+
+### Packaging the app
+I compiled the python code for **WeddingApp** using an open-source package called *pyinstaller* and shared the executable file with my friends. 
+<br>**Known issues with this method**
+- packaged executables being flagged as a virus when sharing via cloud services
+- if able to download, antivirus may still flag since it is not a signed application
+
+**Possible solutions**
+- share source code and walk through setup
+- leverage free online hosting services (haven't done much research myself but I've heard great things)
+
+> NOTE:
+> Regardless of technical difficulties when distributing the app, I did enjoy the learning process from using *pyinstaller*.
+
+# Contributing
+This is a personal project that I am keeping as-is, but thanks for your interest!

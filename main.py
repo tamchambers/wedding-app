@@ -2,6 +2,9 @@ import customtkinter as ctk
 from weddingApp.configs import WINDOW, GREENS, WIDGET_INFO 
 from weddingApp.weddingApp import MainWindow, EntryWindow
 from weddingApp.utilities.helpers import on_resize
+from tkinter import font as tkfont
+ctk.set_appearance_mode("light")
+
 
 class App(ctk.CTk):
     def __init__(self):
@@ -11,11 +14,22 @@ class App(ctk.CTk):
         self.geometry(f"{WINDOW['width']}x{WINDOW['height']}")
         self.title("Hi!")
         self.resizable(False, False)
-        
+        self.minsize(WINDOW['width'], WINDOW['height'])
+
         # font
-        self.small_font = ctk.CTkFont(family="Mynewhandwriting", size=30)
-        self.medium_font = ctk.CTkFont(family="Mynewhandwriting", size=45)
-        self.large_font = ctk.CTkFont(family="Mynewhandwriting", size=60)
+        if 'Georgia' in tkfont.families():
+            font_name = 'Georgia'
+            default_size = 20
+        elif 'Helvetica Neue' in tkfont.families():
+            font_name = 'Helvetica Neue'
+            default_size = 20
+        else:
+            font_name = 'Helvetica'
+            default_size = 18
+
+        self.small_font = ctk.CTkFont(family=font_name, size=default_size)
+        self.medium_font = ctk.CTkFont(family=font_name, size=default_size+10)
+        self.large_font = ctk.CTkFont(family=font_name, size=default_size+20)
 
         # widgets info
         self.frame_width = WIDGET_INFO["width"]

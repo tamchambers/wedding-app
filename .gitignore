@@ -1,10 +1,6 @@
 __pycache__
 .venv
 .DS_Store
-WeddingApp.xcworkspace/
-# tests/
-planning/
 
-#WeddingApp.spec
 build/
 dist/

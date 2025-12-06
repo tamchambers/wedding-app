@@ -2,9 +2,9 @@ import tkinter as tk
 import customtkinter as ctk 
 from PIL import Image
 import json 
-from utilities.animators import GifAnimator, TypingAnimator
-from utilities.particles_effect import start_confetti
-from configs import GREENS, BUTTON, TEXT, WIDGET_INFO 
+from weddingApp.utilities.animators import GifAnimator, TypingAnimator
+from weddingApp.utilities.particles_effect import start_confetti
+from weddingApp.configs import GREENS, BUTTON, TEXT
 import glob
 import os
 import random
