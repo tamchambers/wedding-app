@@ -270,7 +270,7 @@ class MainWindow(ctk.CTkFrame):
 
             # image size
             # (arbitrary, based on size of images)
-            if name == "kortney":
+            if name == "taylor":
                 w = 120
                 h = 165
             else:
